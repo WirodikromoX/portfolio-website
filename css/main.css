@@ -11,15 +11,17 @@
 
 /* ---------- 1) design tokens ---------- */
 :root{
-  --ink:        #1A2332;
-  --ink-soft:   #4B5768;
-  --paper:      #EEF1F5;
+  --ink:        #2A1740;   /* deep plum */
+  --ink-soft:   #5F4A78;
+  --paper:      #FFF3F9;   /* soft blush */
   --card:       #FFFFFF;
-  --line:       #D8DEE4;
-  --signal:     #2F6F5E;
-  --signal-soft:#E4EEEC;
-  --flag:       #B0413E;
-  --flag-soft:  #F6E7E6;
+  --line:       #EBCFE0;
+  --signal:     #D6197A;   /* hot pink (from the Cuddly's brand) */
+  --signal-soft:#FFE0EF;
+  --flag:       #6A38E0;   /* violet */
+  --flag-soft:  #ECE4FF;
+  --sun:        #FFB627;   /* warm yellow highlight */
+  --grad:       linear-gradient(135deg, #D6197A, #6A38E0);
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -108,7 +110,7 @@ section{ padding: var(--space-5) 0; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(238,241,245,0.88);
+  background: rgba(255,243,249,0.9);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -233,8 +235,8 @@ section{ padding: var(--space-5) 0; }
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
-.btn-primary{ background: var(--ink); color: #EEF1F5; }
-.btn-primary:hover{ transform: translateY(-2px); background: var(--signal); }
+.btn-primary{ background: var(--grad); color: #FFFFFF; }
+.btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(214,25,122,0.6); }
 .btn-ghost{ background: transparent; border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover{ border-color: var(--signal); color: var(--signal); }
 
@@ -315,20 +317,20 @@ section{ padding: var(--space-5) 0; }
 .hero-actions{ display: flex; gap: var(--space-2); margin-top: var(--space-3); flex-wrap: wrap; }
 
 .hero-panel{
-  background: var(--ink);
-  color: #EAF0EE;
+  background: linear-gradient(150deg, #2A1740, #4B2A86);
+  color: #F6EEFF;
   border-radius: var(--radius);
   padding: var(--space-3);
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  box-shadow: 0 20px 40px -20px rgba(26,35,50,0.4);
+  box-shadow: 0 20px 40px -18px rgba(106,56,224,0.55);
 }
 .hero-panel .panel-titlebar{ display: flex; gap: 6px; margin-bottom: var(--space-2); }
-.hero-panel .panel-titlebar span{ width: 10px; height: 10px; border-radius: 50%; background: #465063; }
+.hero-panel .panel-titlebar span{ width: 10px; height: 10px; border-radius: 50%; background: #FF5FA8; }
 .hero-panel pre{ margin: 0; white-space: pre-wrap; line-height: 1.7; }
-.hero-panel .k{ color: #7FB8A8; }
-.hero-panel .s{ color: #E0B48A; }
-.hero-panel .c{ color: #6E7A8C; }
+.hero-panel .k{ color: #FF8FC7; }
+.hero-panel .s{ color: #FFD166; }
+.hero-panel .c{ color: #A99BCB; }
 
 /* experience / project cards (home page summary lists) */
 .card-list{ display: flex; flex-direction: column; gap: var(--space-3); }
@@ -386,3 +388,15 @@ section{ padding: var(--space-5) 0; }
   .hero{ padding: var(--space-5) 0 var(--space-4); }
   h1{ font-size: 2.1rem; }
 }
+
+
+/* ---------- color accents ---------- */
+.site-header{ border-top: 4px solid var(--signal); border-image: var(--grad) 1; border-image-width: 4px 0 0 0; }
+.branch-node::before{ background: var(--signal); border-color: var(--card); box-shadow: 0 0 0 2px var(--signal); }
+.entry-card, .skill-card{ border-top: 3px solid var(--signal); }
+.skill-card:nth-child(even), .entry-card:nth-child(even){ border-top-color: var(--flag); }
+.skill-card:nth-child(even) h3{ color: var(--flag); }
+.hero-roles li:nth-child(1){ background: var(--signal-soft); border-color: transparent; color: var(--signal); }
+.hero-roles li:nth-child(2){ background: var(--flag-soft); border-color: transparent; color: var(--flag); }
+.hero-roles li:nth-child(3){ background: #FFF0CC; border-color: transparent; color: #8A5A00; }
+.nav-links a[aria-current="page"]::after{ background: var(--grad); }
